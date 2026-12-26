@@ -124,7 +124,7 @@ export function NoteEditor({ note, initialTitle = '', categories, tags, preview,
           </div>
         </div>
       </aside>
-      <UnsavedGuard dirty={dirty} leaving={leaving} confirming={confirming} onStay={() => setConfirming(false)} onDiscard={() => leave(null)} />
+      <UnsavedGuard dirty={dirty} leavingRef={leaving} confirming={confirming} onStay={() => setConfirming(false)} onDiscard={() => leave(null)} />
     </form>
   )
 }

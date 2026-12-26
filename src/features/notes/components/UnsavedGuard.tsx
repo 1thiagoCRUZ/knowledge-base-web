@@ -4,7 +4,7 @@ import { useBlocker } from 'react-router'
 interface Props {
   dirty: boolean
   /** Marcado quando a saída é intencional (salvou ou descartou). */
-  leaving: RefObject<boolean>
+  leavingRef: RefObject<boolean>
   /** Pedido de descarte pelo botão Cancelar. */
   confirming: boolean
   onStay: () => void
@@ -12,8 +12,8 @@ interface Props {
 }
 
 /** Segura a navegação dentro do app enquanto há texto não salvo. */
-export function UnsavedGuard({ dirty, leaving, confirming, onStay, onDiscard }: Props) {
-  const blocker = useBlocker(useCallback(() => dirty && !leaving.current, [dirty, leaving]))
+export function UnsavedGuard({ dirty, leavingRef, confirming, onStay, onDiscard }: Props) {
+  const blocker = useBlocker(useCallback(() => dirty && !leavingRef.current, [dirty, leavingRef]))
   const open = confirming || blocker.state === 'blocked'
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -28,7 +28,7 @@ export function UnsavedGuard({ dirty, leaving, confirming, onStay, onDiscard }: 
   }
   function discard() {
     if (blocker.state === 'blocked') {
-      leaving.current = true
+      leavingRef.current = true
       blocker.proceed()
     } else onDiscard()
   }
