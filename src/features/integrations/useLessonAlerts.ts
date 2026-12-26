@@ -15,7 +15,7 @@ export function useLessonAlerts(open: (noteId: number) => void) {
     const previous = seen.current
     seen.current = delivery?.id ?? 0
     if (previous === null || !delivery || delivery.id <= previous || !delivery.articleId) return
-    for (const queryKey of [...NOTE_KEYS, ['categories'], ['deliveries']]) void client.invalidateQueries({ queryKey })
+    for (const queryKey of [...NOTE_KEYS, ['categories'], ['deliveries'], ['plans']]) void client.invalidateQueries({ queryKey })
     const id = delivery.articleId
     toast(`Aula recebida: ${delivery.title}`, { label: 'Abrir', run: () => open(id) })
   }, [latest, client, open])

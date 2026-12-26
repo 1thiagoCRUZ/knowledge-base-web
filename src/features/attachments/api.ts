@@ -31,3 +31,6 @@ export const useUpload = (articleId?: number) =>
 export const useDeleteAttachment = () => useMutation({ mutationFn: (id: number) => api<void>(`/attachments/${id}`, 'DELETE'), meta })
 /** Link temporário que abre sem login. */
 export const createLink = (id: number) => api<{ url: string; expiresAt: string }>(`/attachments/${id}/url`, 'POST', { ttlSeconds: 3600 })
+/** URL assinada para exibir no texto; renovada antes de vencer. */
+export const useAttachmentUrl = (id: number) =>
+  useQuery({ queryKey: ['attachments', 'url', id], queryFn: () => createLink(id), staleTime: 50 * 60_000 })

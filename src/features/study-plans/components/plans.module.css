@@ -1,2 +1,12 @@
 .plan { display: grid; gap: 0.4rem; color: inherit; text-decoration: none; }
 .plan progress { width: 100%; }
+.scroll { position: relative; overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+/* Numa tela estreita a tabela rola por dentro em vez de espremer as colunas. */
+.table { width: 100%; min-width: 46rem; border-collapse: collapse; overflow-wrap: break-word; }
+.table th, .table td { padding: 0.5rem 0.6rem; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--rule); }
+.table th { font-size: 0.8125rem; color: var(--muted); }
+.table tr:last-child td { border-bottom: 0; }
+.topic { min-width: 14rem; }
+.actions { display: flex; justify-content: flex-end; }
+/* O formulário de edição acompanha a parte visível da tabela. */
+.table td form { position: sticky; left: 0.6rem; max-width: calc(100vw - 4rem); }

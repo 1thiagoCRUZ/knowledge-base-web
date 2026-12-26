@@ -1,4 +1,4 @@
-import { Download, ExternalLink, Link2, Trash2, Upload } from 'lucide-react'
+import { Code, Download, ExternalLink, Link2, Trash2, Upload } from 'lucide-react'
 import { Link } from 'react-router'
 import { ConfirmButton } from '../../../components/ui/Confirm'
 import { Loaded } from '../../../components/ui/State'
@@ -17,6 +17,12 @@ async function copyLink(a: Attachment) {
   const { url, expiresAt } = await createLink(a.id)
   await navigator.clipboard.writeText(new URL(apiHref(url), location.origin).href)
   toast(`Link de ${a.originalName} copiado, vale até ${dateTime(expiresAt)}`)
+}
+
+async function copyMarkdown(a: Attachment) {
+  const bang = a.mimeType.startsWith('image/') ? '!' : ''
+  await navigator.clipboard.writeText(`${bang}[${a.originalName}](attachment:${a.id})`)
+  toast('Copiado. Cole no texto da nota.')
 }
 
 export function Attachments({ articleId }: { articleId?: number }) {
@@ -41,6 +47,7 @@ export function Attachments({ articleId }: { articleId?: number }) {
                 <button type="button" className="btn icon" aria-label={`Abrir ${a.originalName}`} onClick={() => void open(a).catch(report)}><ExternalLink size={15} /></button>
                 <button type="button" className="btn icon" aria-label={`Baixar ${a.originalName}`} onClick={() => void download(`/attachments/${a.id}/file`, a.originalName).catch(report)}><Download size={15} /></button>
                 <button type="button" className="btn icon" aria-label={`Copiar link temporário de ${a.originalName}`} onClick={() => void copyLink(a).catch(report)}><Link2 size={15} /></button>
+                <button type="button" className="btn icon" aria-label={`Copiar código para o texto: ${a.originalName}`} title="Copiar para usar no texto" onClick={() => void copyMarkdown(a).catch(report)}><Code size={15} /></button>
                 <ConfirmButton className="btn icon" title={`Excluir ${a.originalName}`} label={<Trash2 size={15} />} question={`Excluir o arquivo "${a.originalName}"? Não dá para desfazer.`} confirm="Excluir" onConfirm={() => remove.mutate(a.id)} />
               </li>
             ))}

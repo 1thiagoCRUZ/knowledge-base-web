@@ -17,14 +17,14 @@ export interface NoteInput {
   title?: string
   content?: string
   slug?: string
-  categoryId?: number
+  categoryId?: number | null
   tagIds?: number[]
   aliases?: string[]
   status?: NoteStatus
   isPinned?: boolean
   isFavorite?: boolean
-  series?: string
-  seriesPosition?: number
+  series?: string | null
+  seriesPosition?: number | null
 }
 
 export interface ImportResult { imported: number; skipped: { file: string; reason: string }[] }

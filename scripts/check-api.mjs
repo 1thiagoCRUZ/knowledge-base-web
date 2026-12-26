@@ -8,6 +8,9 @@ const url = process.env.API_URL ?? 'http://localhost:3000'
 const IGNORED = {
   'POST /integrations/n8n/lessons': 'chamada pelo n8n, não pelo navegador (documentada em /webhooks)',
   'GET /health/live': 'sonda de infraestrutura',
+  'GET /integrations/n8n/roadmaps/pending': 'chamada pelo n8n',
+  'POST /integrations/n8n/roadmaps/{}': 'chamada pelo n8n',
+  'GET /integrations/n8n/lessons/next': 'chamada pelo n8n',
   'GET /files/{}': 'aberta pela URL assinada que a API devolve',
   'GET /articles/slug/{}': 'o front navega por id',
   'GET /categories/slug/{}': 'o front usa a lista de categorias',

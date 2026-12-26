@@ -16,10 +16,12 @@ export function PlanList() {
   const [filter, setFilter] = useState<keyof typeof FILTERS>('todos')
   const [title, setTitle] = useState('')
   const [topics, setTopics] = useState('')
+  const [description, setDescription] = useState('')
+  const [ai, setAi] = useState(false)
   function submit(e: FormEvent) {
     e.preventDefault()
     const list = topics.split('\n').map((t) => t.trim()).filter(Boolean).map((t) => ({ title: t }))
-    create.mutate({ title, ...(list.length && { topics: list }) }, { onSuccess: (p) => navigate(`/planos/${p.id}`) })
+    create.mutate({ title, aiEnabled: ai, ...(description.trim() && { description }), ...(list.length && { topics: list }) }, { onSuccess: (p) => navigate(`/planos/${p.id}`) })
   }
   return (
     <Page title="Planos de estudo" narrow hint="O que estudar, em que ordem e quanto falta.">
@@ -39,7 +41,7 @@ export function PlanList() {
               {shown.map((p) => (
                 <li key={p.id}>
                   <Link className={s.plan} to={`/planos/${p.id}`}>
-                    <span className="spread"><strong>{p.title}</strong><span className="pill blue">{p.progress.percentDone}%</span></span>
+                    <span className="spread"><strong>{p.title}{p.aiEnabled && <span className="pill"> IA</span>}</strong><span className="pill blue">{p.progress.percentDone}%</span></span>
                     {p.description && <span className="muted">{p.description}</span>}
                     <progress max={100} value={p.progress.percentDone} aria-label={`${p.progress.percentDone}% concluído`} />
                     <span className="small muted">{p.progress.doneTopics} de {p.progress.totalTopics} tópicos · {duration(p.progress.doneMinutes)} de {duration(p.progress.totalMinutes)}</span>
@@ -54,7 +56,9 @@ export function PlanList() {
       <form className="panel stack" onSubmit={submit}>
         <h2>Novo plano</h2>
         <label className="field">Título<input className="input" required value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-        <label className="field">Tópicos (um por linha)<textarea className="input" value={topics} onChange={(e) => setTopics(e.target.value)} /></label>
+        <label className="check"><input type="checkbox" checked={ai} onChange={(e) => setAi(e.target.checked)} /> Deixar a IA montar o roteiro e gerar uma aula por dia</label>
+        {ai && <label className="field">O que você quer aprender? Seu nível, objetivo…<textarea className="input" value={description} onChange={(e) => setDescription(e.target.value)} /></label>}
+        <label className="field">{ai ? 'Tópicos (deixe em branco para a IA montar)' : 'Tópicos (um por linha)'}<textarea className="input" value={topics} onChange={(e) => setTopics(e.target.value)} /></label>
         <button type="submit" className="btn primary" disabled={create.isPending}>Criar plano</button>
       </form>
       </div>

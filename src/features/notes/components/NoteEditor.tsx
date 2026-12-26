@@ -1,8 +1,9 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { PaperDate } from '../../../components/ui/PaperDate'
 import { toast } from '../../../lib/toast'
 import type { Category, Note, Tag } from '../../../types/api'
 import { useCreateNote, useUpdateNote } from '../api'
+import { UnsavedGuard } from './UnsavedGuard'
 import s from './notes.module.css'
 
 interface Props {
@@ -30,7 +31,11 @@ export function NoteEditor({ note, initialTitle = '', categories, tags, preview,
   const [showPreview, setShowPreview] = useState(false)
   const [today] = useState(() => new Date().toISOString())
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value }))
-  const dirty = form.title !== (note?.title ?? initialTitle) || form.content !== (note?.content ?? '')
+  const [initial] = useState(() => JSON.stringify([form, tagIds]))
+  const dirty = JSON.stringify([form, tagIds]) !== initial
+  // Salvar ou descartar de propósito não pode disparar o aviso.
+  const leaving = useRef(false)
+  const [confirming, setConfirming] = useState(false)
 
   useEffect(() => {
     if (!dirty) return
@@ -39,6 +44,11 @@ export function NoteEditor({ note, initialTitle = '', categories, tags, preview,
     return () => window.removeEventListener('beforeunload', warn)
   }, [dirty])
 
+  function leave(saved: Note | null) {
+    leaving.current = true
+    onDone(saved)
+  }
+
   async function submit(e: FormEvent) {
     e.preventDefault()
     const input = {
@@ -46,16 +56,17 @@ export function NoteEditor({ note, initialTitle = '', categories, tags, preview,
       content: form.content,
       tagIds,
       aliases: form.aliases.split(',').map((a) => a.trim()).filter(Boolean),
-      ...(Number(form.categoryId) && { categoryId: Number(form.categoryId) }),
-      ...(form.series.trim() && { series: form.series.trim() }),
-      ...(form.position && { seriesPosition: Number(form.position) }),
+      // null limpa o campo; omitir manteria o valor antigo.
+      categoryId: Number(form.categoryId) || null,
+      series: form.series.trim() || null,
+      seriesPosition: Number(form.position) || null,
       ...(form.slug.trim() && { slug: form.slug.trim() }),
     }
     // Erros viram toast pelo cache de mutações.
     const saved = await (note ? update.mutateAsync({ id: note.id, ...input }) : create.mutateAsync(input)).catch(() => null)
     if (!saved) return
     toast('Nota salva')
-    onDone(saved)
+    leave(saved)
   }
 
   return (
@@ -67,7 +78,7 @@ export function NoteEditor({ note, initialTitle = '', categories, tags, preview,
             <button type="button" aria-pressed={showPreview} onClick={() => setShowPreview(true)}>Pré-visualizar</button>
           </div>
           <div className="row">
-            <button type="button" className="btn" onClick={() => onDone(null)}>Cancelar</button>
+            <button type="button" className="btn" onClick={() => (dirty ? setConfirming(true) : leave(null))}>Cancelar</button>
             <button type="submit" className="btn primary" disabled={create.isPending || update.isPending}>Salvar nota</button>
           </div>
         </div>
@@ -91,7 +102,7 @@ export function NoteEditor({ note, initialTitle = '', categories, tags, preview,
           <h2>Configurações</h2>
           <label className="field">Categoria
             <select className="input" value={form.categoryId} onChange={set('categoryId')}>
-              <option value={0} disabled={Boolean(note?.categoryId)}>Selecione</option>
+              <option value={0}>Sem categoria</option>
               {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </label>
@@ -113,6 +124,7 @@ export function NoteEditor({ note, initialTitle = '', categories, tags, preview,
           </div>
         </div>
       </aside>
+      <UnsavedGuard dirty={dirty} leaving={leaving} confirming={confirming} onStay={() => setConfirming(false)} onDiscard={() => leave(null)} />
     </form>
   )
 }

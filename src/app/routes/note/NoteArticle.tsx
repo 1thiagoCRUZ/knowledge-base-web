@@ -5,6 +5,7 @@ import { useLinks } from '../../../features/notes/api'
 import { Markdown } from '../../../features/notes/components/Markdown'
 import { useNoteActions } from '../../../features/notes/components/useNoteActions'
 import { useTimer } from '../../../features/pomodoro/timer'
+import { renderAttachment } from '../../renderAttachment'
 import { shortDate } from '../../../lib/format'
 import type { Note } from '../../../types/api'
 import s from './note.module.css'
@@ -42,7 +43,7 @@ export function NoteArticle({ note, onEdit }: { note: Note; onEdit: () => void }
             {note.tags.map((t) => <Link key={t.id} to={`/?tag=${encodeURIComponent(t.slug)}`}>#{t.slug}</Link>)}
           </div>
         )}
-        {note.content.trim() ? <Markdown content={note.content} links={links.data} /> : <p className="muted">Nota em branco. Clique em Editar para escrever.</p>}
+        {note.content.trim() ? <Markdown content={note.content} links={links.data} attachment={renderAttachment} /> : <p className="muted">Nota em branco. Clique em Editar para escrever.</p>}
       </div>
     </article>
   )

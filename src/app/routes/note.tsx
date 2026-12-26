@@ -5,6 +5,7 @@ import { useNote } from '../../features/notes/api'
 import { NoteEditor } from '../../features/notes/components/NoteEditor'
 import { Markdown } from '../../features/notes/components/Markdown'
 import { useCategories, useTags } from '../../features/taxonomy/api'
+import { renderAttachment } from '../renderAttachment'
 import { NoteAside } from './note/NoteAside'
 import { NoteArticle } from './note/NoteArticle'
 import { NoteNav } from './note/NoteNav'
@@ -20,7 +21,7 @@ function NotePage({ id }: { id: number }) {
       {(n) =>
         editing ? (
           <div className="page">
-            <NoteEditor note={n} categories={categories} tags={tags} preview={(c) => <Markdown content={c} />} onDone={() => setEditing(false)} />
+            <NoteEditor note={n} categories={categories} tags={tags} preview={(c) => <Markdown content={c} preview attachment={renderAttachment} />} onDone={() => setEditing(false)} />
           </div>
         ) : (
           <div className={s.layout}>
