@@ -1,0 +1,6 @@
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; text-align: center; }
+.day { aspect-ratio: 1.6; border: 1px solid transparent; border-radius: var(--radius-s); background: none; cursor: pointer; font-variant-numeric: tabular-nums; }
+.day:hover { background: var(--fill); }
+.day[data-has='true'] { background: color-mix(in srgb, var(--primary) 30%, transparent); font-weight: 700; }
+.day[data-today='true'] { border-color: var(--muted); }
+.day[aria-pressed='true'] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }

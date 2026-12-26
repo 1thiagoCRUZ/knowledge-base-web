@@ -1,0 +1,2 @@
+.code { margin: 0; overflow: auto; max-height: 20rem; background: var(--fill); border-radius: var(--radius-s); padding: 0.85rem; font-size: 0.8125rem; }
+.url { font-family: ui-monospace, Consolas, monospace; font-size: 0.8125rem; color: var(--muted); overflow-wrap: anywhere; }

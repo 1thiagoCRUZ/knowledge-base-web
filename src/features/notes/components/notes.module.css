@@ -1,0 +1,41 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); gap: 1.25rem; }
+.rows { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.card { border-radius: var(--radius); padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 11rem; }
+:root[data-theme='light'] .card { border: 1px solid var(--line); }
+.title { display: flex; gap: 0.5rem; align-items: center; font-size: 1.125rem; overflow-wrap: anywhere; }
+.title a { color: inherit; text-decoration: none; }
+.title a:hover { text-decoration: underline; }
+.excerpt { color: var(--muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.excerpt mark { background: color-mix(in srgb, var(--primary) 45%, transparent); color: var(--text); }
+.foot { display: flex; align-items: center; gap: 0.5rem; margin-top: auto; }
+.menu { position: fixed; inset: 0; margin: auto; height: fit-content; width: 14rem; padding: 0.35rem; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-s); box-shadow: 0 12px 32px rgb(0 0 0 / 0.4); }
+.menu:popover-open { display: grid; }
+.menu::backdrop { background: rgb(0 0 0 / 0.35); }
+/* Onde há anchor positioning, o menu abre colado no botão; senão, no centro. */
+@supports (position-area: block-end) {
+  .menu { inset: auto; margin: 0.25rem 0; position-area: block-end span-inline-start; position-try-fallbacks: flip-block; }
+  .menu::backdrop { background: transparent; }
+}
+.menu button { display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.75rem; border: 0; background: none; cursor: pointer; text-align: left; border-radius: 0.35rem; }
+.menu button:hover { background: var(--fill); }
+
+.editor { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.25rem; align-items: start; }
+.titleInput { font-size: 1.375rem; font-weight: 700; }
+.content { min-height: 55vh; font-family: ui-monospace, Consolas, monospace; font-size: 0.875rem; line-height: 1.7; }
+@media (max-width: 900px) { .editor { grid-template-columns: minmax(0, 1fr); } }
+
+.prose { font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
+.prose > * + * { margin-top: 1rem; }
+.prose h1 { font-size: 1.5rem; }
+.prose h2 { font-size: 1.375rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+.prose pre { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 1rem; font-size: 0.875rem; }
+.prose code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; background: var(--fill); border-radius: 0.25rem; padding: 0.1em 0.3em; }
+.prose pre code { background: none; padding: 0; }
+.prose blockquote { margin-inline: 0; background: var(--fill); border-radius: var(--radius-s); padding: 0.75rem 1rem; }
+.prose table { border-collapse: collapse; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.75rem; text-align: left; }
+.prose img { max-width: 100%; border-radius: var(--radius-s); }
+.prose .missing { color: var(--muted); text-decoration-style: dashed; }
+
+.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.versionText { white-space: pre-wrap; max-height: 16rem; overflow: auto; font-size: 0.8125rem; background: var(--fill); padding: 0.6rem; border-radius: var(--radius-s); }

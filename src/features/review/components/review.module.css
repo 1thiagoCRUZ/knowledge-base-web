@@ -1,0 +1,5 @@
+.flash { display: grid; gap: 1.25rem; justify-items: start; padding: 2rem; }
+.front { font-size: 1.375rem; overflow-wrap: anywhere; }
+.back { width: 100%; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: 1.0625rem; white-space: pre-wrap; }
+.grades { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.5rem; width: 100%; }
+.grades small { display: block; font-weight: 400; }

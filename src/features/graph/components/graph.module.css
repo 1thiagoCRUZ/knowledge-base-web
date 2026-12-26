@@ -1,0 +1,10 @@
+.wrap { display: grid; gap: 0.5rem; min-width: 0; }
+.scroll { overflow: auto; max-height: 72vh; }
+.graph { display: block; height: auto; }
+.graph line { stroke: var(--muted); stroke-opacity: 0.3; stroke-width: 1.5; }
+.graph circle { fill: hsl(var(--h) 65% 55%); }
+.graph circle[data-hue='0'] { fill: var(--muted); }
+.graph circle.ghost { fill: var(--bg); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 3; }
+.graph circle.current { stroke: var(--text); stroke-width: 3; }
+.graph text { fill: var(--text); font-size: 13px; text-anchor: middle; }
+.graph a:hover text { text-decoration: underline; }

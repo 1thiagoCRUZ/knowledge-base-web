@@ -1,0 +1,5 @@
+.figure { margin: 0; display: grid; gap: 0.5rem; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 11rem; border-bottom: 1px solid var(--muted); }
+.slot { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.slot:hover { background: var(--fill); }
+.slot span { width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; }
