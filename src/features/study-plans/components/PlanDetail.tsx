@@ -45,31 +45,36 @@ export function PlanDetail({ id, onFocus }: { id: number; onFocus: (topic: Topic
               <ConfirmButton className="btn danger" label="Excluir plano" question="Excluir o plano e todos os tópicos?" confirm="Excluir" onConfirm={() => remove.mutate(id, { onSuccess: () => navigate('/planos') })} />
             </>}>
             <progress max={100} value={p.progress.percentDone} aria-label="Progresso" />
-            <details className="panel">
-              <summary>Editar título e descrição</summary>
-              <form className="stack" style={{ marginTop: '1rem' }} onSubmit={rename}>
-                <label className="field">Título<input className="input" name="title" required defaultValue={p.title} /></label>
-                <label className="field">Descrição<textarea className="input" name="description" defaultValue={p.description ?? ''} /></label>
-                <button type="submit" className="btn">Salvar plano</button>
-              </form>
-            </details>
-            <form className="row" onSubmit={addTopic}>
-              <input className="input grow" aria-label="Novo tópico" placeholder="Novo tópico" required value={title} onChange={(e) => setTitle(e.target.value)} />
-              <input className="input" aria-label="Módulo" placeholder="Módulo (opcional)" value={module} onChange={(e) => setModule(e.target.value)} />
-              <button type="submit" className="btn primary">Adicionar</button>
-            </form>
-            {p.topics.length === 0 && <Empty>Adicione o primeiro tópico.</Empty>}
-            {modules.map((m) => (
-              <section key={m} className="stack">
-                {m && <h2>{m}</h2>}
-                <ul className="list">
-                  {p.topics.map((t, i) => (t.module ?? '') === m && (
-                    <TopicRow key={t.id} planId={id} topic={t} onFocus={onFocus}
-                      move={{ up: i > 0 ? () => swap(i, i - 1) : undefined, down: i < ids.length - 1 ? () => swap(i, i + 1) : undefined }} />
-                  ))}
-                </ul>
-              </section>
-            ))}
+            <div className="split">
+              <div className="stack">
+                {p.topics.length === 0 && <Empty>Adicione o primeiro tópico ao lado.</Empty>}
+                {modules.map((m) => (
+                  <section key={m} className="stack">
+                    {m && <h2>{m}</h2>}
+                    <ul className="list single">
+                      {p.topics.map((t, i) => (t.module ?? '') === m && (
+                        <TopicRow key={t.id} planId={id} topic={t} onFocus={onFocus}
+                          move={{ up: i > 0 ? () => swap(i, i - 1) : undefined, down: i < ids.length - 1 ? () => swap(i, i + 1) : undefined }} />
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+              <aside className="stack">
+                <form className="panel stack" onSubmit={addTopic}>
+                  <h2>Novo tópico</h2>
+                  <label className="field">Título<input className="input" required value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+                  <label className="field">Módulo (opcional)<input className="input" value={module} onChange={(e) => setModule(e.target.value)} /></label>
+                  <button type="submit" className="btn primary">Adicionar</button>
+                </form>
+                <form className="panel stack" onSubmit={rename}>
+                  <h2>Sobre o plano</h2>
+                  <label className="field">Título<input className="input" name="title" required defaultValue={p.title} /></label>
+                  <label className="field">Descrição<textarea className="input" name="description" defaultValue={p.description ?? ''} /></label>
+                  <button type="submit" className="btn">Salvar plano</button>
+                </form>
+              </aside>
+            </div>
           </Page>
         )
       }}

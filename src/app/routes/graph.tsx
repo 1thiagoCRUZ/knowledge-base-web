@@ -12,7 +12,7 @@ export default function Graph() {
   const graph = useGraph({ includeArchived, includeUnresolved })
   const toggle = (key: string, on: boolean) => setParams((p) => { if (on) p.set(key, '1'); else p.delete(key); return p }, { replace: true })
   return (
-    <Page title="Grafo" hint={graph.data && `${plural(graph.data.nodes.length, 'nota', 'notas')}, ${plural(graph.data.edges.length, 'ligação', 'ligações')}. Clique em um nó para abrir.`}
+    <Page title="Grafo" hint={graph.data && `${plural(graph.data.nodes.length, 'nota', 'notas')}, ${plural(graph.data.edges.length, 'ligação', 'ligações')}. Role ou faça pinça para ampliar, arraste para mover, clique para abrir.`}
       actions={<>
         <label className="check"><input type="checkbox" checked={includeArchived} onChange={(e) => toggle('arquivadas', e.target.checked)} />Arquivadas</label>
         <label className="check"><input type="checkbox" checked={includeUnresolved} onChange={(e) => toggle('soexistentes', !e.target.checked)} />Notas ainda não criadas</label>

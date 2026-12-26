@@ -1,9 +1,23 @@
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); gap: 1.25rem; }
-.rows { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
-.card { border-radius: var(--radius); padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 11rem; }
-:root[data-theme='light'] .card { border: 1px solid var(--line); }
-.title { display: flex; gap: 0.5rem; align-items: center; font-size: 1.125rem; overflow-wrap: anywhere; }
-.title a { color: inherit; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1rem; }
+.grid .foot { flex-wrap: wrap; justify-content: flex-end; }
+.grid .foot > :global(.row) { flex-basis: 100%; }
+.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(36rem, 100%), 1fr)); column-gap: 2rem; }
+.card { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.grid .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; transition: transform 180ms ease, box-shadow 180ms ease; }
+.grid .card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(0 0 0 / 0.1); }
+/* Em lista: título e trecho à esquerda, ações à direita. */
+.rows .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: 0.15rem; padding: 0.8rem 0.75rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+.rows .card:hover { background: var(--fill); }
+.rows .card > * { grid-column: 1; }
+.rows .foot { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.rows .foot :global(.pill) { display: none; }
+.rows .excerpt { -webkit-line-clamp: 1; }
+@media (max-width: 640px) {
+  .rows .card { grid-template-columns: minmax(0, 1fr); }
+  .rows .foot { grid-column: 1; grid-row: auto; justify-content: flex-end; }
+}
+.title { display: flex; gap: 0.5rem; align-items: center; font-size: 1rem; overflow-wrap: anywhere; }
+.title a { color: inherit; text-decoration: none; min-width: 0; }
 .title a:hover { text-decoration: underline; }
 .excerpt { color: var(--muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .excerpt mark { background: color-mix(in srgb, var(--primary) 45%, transparent); color: var(--text); }
@@ -19,23 +33,35 @@
 .menu button { display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.75rem; border: 0; background: none; cursor: pointer; text-align: left; border-radius: 0.35rem; }
 .menu button:hover { background: var(--fill); }
 
+.sheet { min-height: 70dvh; }
+.titleInput, .content { display: block; width: 100%; border: 0; border-radius: 0; padding: 0; color: var(--text); background: transparent; }
+.titleInput { position: relative; top: -0.15rem; min-height: 2rem; field-sizing: content; resize: none; overflow-wrap: anywhere; font-size: 1.75rem; line-height: 2rem; font-weight: 700; }
+/* Cresce com o texto; onde não houver suporte, rola por dentro e as linhas rolam junto. */
+.content:focus { outline: none; }
+.content { min-width: 0; max-width: 100%; overflow-wrap: anywhere; field-sizing: content; min-height: 32rem; resize: none; font-size: 1.0625rem; line-height: 2rem;
+  background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), var(--rule) calc(2rem - 1px) 2rem) 0 -0.45rem local, var(--card); }
 .editor { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.25rem; align-items: start; }
-.titleInput { font-size: 1.375rem; font-weight: 700; }
-.content { min-height: 55vh; font-family: ui-monospace, Consolas, monospace; font-size: 0.875rem; line-height: 1.7; }
 @media (max-width: 900px) { .editor { grid-template-columns: minmax(0, 1fr); } }
 
-.prose { font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
-.prose > * + * { margin-top: 1rem; }
+/* Markdown sobre folha pautada: nada de borda (1px já desalinha); sombras internas fazem o papel delas. */
+.prose { --line-h: 2rem; font-size: 1.0625rem; line-height: var(--line-h); overflow-wrap: anywhere; }
+.prose > * + * { margin-top: var(--line-h); }
+.prose h1, .prose h2, .prose h3, .prose h4 { line-height: var(--line-h); margin-block: var(--line-h) 0; scroll-margin-top: 5rem; }
 .prose h1 { font-size: 1.5rem; }
-.prose h2 { font-size: 1.375rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
-.prose pre { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 1rem; font-size: 0.875rem; }
-.prose code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; background: var(--fill); border-radius: 0.25rem; padding: 0.1em 0.3em; }
-.prose pre code { background: none; padding: 0; }
-.prose blockquote { margin-inline: 0; background: var(--fill); border-radius: var(--radius-s); padding: 0.75rem 1rem; }
-.prose table { border-collapse: collapse; display: block; overflow-x: auto; }
-.prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.75rem; text-align: left; }
+.prose h2 { font-size: 1.375rem; }
+.prose h3 { font-size: 1.1875rem; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 + *, .prose h3 + * { margin-top: 0; }
+.prose li > p, .prose li > ul, .prose li > ol, .prose blockquote p { margin: 0; }
+.prose hr { border: 0; height: var(--line-h); }
+/* Código "escrito à mão": caneta azul direto na pauta, sem caixa; só um traço na margem do bloco. */
+.prose code { font-family: 'Comic Mono', ui-monospace, Consolas, monospace; font-size: 0.9375em; line-height: 1; color: var(--link); }
+.prose pre { padding-left: 1rem; box-shadow: inset 2px 0 var(--link); font-size: 1rem; }
+.prose pre code { display: block; line-height: var(--line-h); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.prose blockquote { margin-inline: 0; background: var(--fill); border-radius: var(--radius-s); padding: 0 1rem; }
+.prose table { border-spacing: 0; border-collapse: separate; background: var(--card); display: block; overflow-x: auto; }
+.prose th, .prose td { padding: 0 0.75rem; text-align: left; box-shadow: inset -1px -1px 0 var(--line); }
+/* Caixas sobem até a linha de cima para encaixar entre duas linhas, sem cortar nenhuma ao meio. */
+.prose blockquote, .prose table { position: relative; top: -0.45rem; }
 .prose img { max-width: 100%; border-radius: var(--radius-s); }
 .prose .missing { color: var(--muted); text-decoration-style: dashed; }
-
-.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-.versionText { white-space: pre-wrap; max-height: 16rem; overflow: auto; font-size: 0.8125rem; background: var(--fill); padding: 0.6rem; border-radius: var(--radius-s); }

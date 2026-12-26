@@ -22,6 +22,7 @@ export function Calendar() {
   const label = new Date(`${month}-01T12:00`).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
   return (
     <Page title="Diário" narrow actions={<button type="button" className="btn primary" onClick={() => openToday.mutate(undefined, { onSuccess: go })}>Abrir nota de hoje</button>}>
+      <div className="split">
       <div className="panel stack">
         <div className="spread">
           <button type="button" className="btn icon" aria-label="Mês anterior" onClick={() => setParams({ mes: shiftMonth(month, -1), dia: selected })}><ChevronLeft size={18} /></button>
@@ -48,6 +49,7 @@ export function Calendar() {
         ) : (
           <button type="button" className="btn" disabled={day.isPending} onClick={() => openDay.mutate(selected, { onSuccess: go })}>Criar nota deste dia</button>
         )}
+      </div>
       </div>
     </Page>
   )

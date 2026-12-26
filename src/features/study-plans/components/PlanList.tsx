@@ -23,14 +23,8 @@ export function PlanList() {
   }
   return (
     <Page title="Planos de estudo" narrow hint="O que estudar, em que ordem e quanto falta.">
-      <details className="panel">
-        <summary>Novo plano</summary>
-        <form className="stack" style={{ marginTop: '1rem' }} onSubmit={submit}>
-          <label className="field">Título<input className="input" required value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-          <label className="field">Tópicos (um por linha)<textarea className="input" value={topics} onChange={(e) => setTopics(e.target.value)} /></label>
-          <button type="submit" className="btn primary" disabled={create.isPending}>Criar plano</button>
-        </form>
-      </details>
+      <div className="split">
+      <div className="stack">
       <div className="row">
         {(Object.keys(FILTERS) as (keyof typeof FILTERS)[]).map((f) => (
           <button key={f} type="button" className={filter === f ? 'btn primary' : 'btn'} aria-pressed={filter === f} onClick={() => setFilter(f)}>{FILTERS[f]}</button>
@@ -56,6 +50,14 @@ export function PlanList() {
           )
         }}
       </Loaded>
+      </div>
+      <form className="panel stack" onSubmit={submit}>
+        <h2>Novo plano</h2>
+        <label className="field">Título<input className="input" required value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+        <label className="field">Tópicos (um por linha)<textarea className="input" value={topics} onChange={(e) => setTopics(e.target.value)} /></label>
+        <button type="submit" className="btn primary" disabled={create.isPending}>Criar plano</button>
+      </form>
+      </div>
     </Page>
   )
 }

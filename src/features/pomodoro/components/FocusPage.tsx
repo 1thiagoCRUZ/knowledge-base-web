@@ -54,7 +54,7 @@ export function FocusPage() {
           <h2>Histórico</h2>
           <Loaded query={sessions}>
             {({ data }) => (
-              <ul className="list">
+              <ul className="list single">
                 {data.length === 0 && <Empty>Nenhuma sessão ainda.</Empty>}
                 {data.map((x) => (
                   <li key={x.id} className="row">

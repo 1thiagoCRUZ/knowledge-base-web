@@ -24,7 +24,7 @@ function NotePage({ id }: { id: number }) {
           </div>
         ) : (
           <div className={s.layout}>
-            <NoteNav note={n} />
+            <div className={s.side}><NoteNav note={n} /></div>
             <NoteArticle note={n} onEdit={() => setEditing(true)} />
             <NoteAside note={n} />
           </div>

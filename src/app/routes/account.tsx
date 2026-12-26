@@ -4,10 +4,13 @@ import { ImportNotes } from '../../features/notes/components/ImportNotes'
 import { useSignOut } from '../session'
 
 export default function AccountRoute() {
+  const signOut = useSignOut()
   return (
     <Page title="Conta e dados" narrow>
-      <Account onSignedOut={useSignOut()} />
-      <ImportNotes />
+      <div className="cols">
+        <Account onSignedOut={signOut} />
+        <ImportNotes />
+      </div>
     </Page>
   )
 }

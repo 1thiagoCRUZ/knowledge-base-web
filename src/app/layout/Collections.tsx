@@ -22,27 +22,21 @@ const Tags = ({ nodes, depth = 0 }: { nodes: TagNode[]; depth?: number }) =>
     </div>
   ))
 
-export function Sidebar({ inbox }: { inbox: number }) {
+export function Collections() {
   const categories = useCategories()
   const tags = useTagTree()
   return (
     <nav aria-label="Coleções" className={s.collections}>
-      <Item to="/">Recentes</Item>
-      <Item to="/?visao=entrada"><span className="grow">Caixa de entrada</span>{inbox > 0 && <span className="pill blue num">{inbox}</span>}</Item>
-      <Item to="/?visao=favoritas">Favoritos</Item>
       <details open>
         <summary>Categorias <ChevronDown size={15} /></summary>
         {categories.data?.map((c) => (
           <Item key={c.id} to={`/?categoria=${c.id}`}><span className="dot" data-hue={hueOf(c.id)} />{c.name}</Item>
         ))}
       </details>
-      <details open>
+      <details>
         <summary>Tags <ChevronDown size={15} /></summary>
         {tags.data && <Tags nodes={tags.data} />}
       </details>
-      <hr />
-      <Item to="/?visao=arquivadas">Arquivado</Item>
-      <Item to="/lixeira">Deletado</Item>
     </nav>
   )
 }

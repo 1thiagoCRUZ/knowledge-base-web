@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { noteQuery, type NoteFilters } from '../../features/notes/api'
 import { NoteList } from '../../features/notes/components/NoteList'
 import { QuickCapture } from '../../features/notes/components/QuickCapture'
@@ -27,10 +27,19 @@ export default function Home() {
     void import('./note')
     void client.prefetchQuery(noteQuery(id))
   }
+  // Categoria e tag têm título próprio; as demais visões são as abas.
+  const tabs = !category && !tag && (
+    <nav aria-label="Filtrar páginas" className="segmented">
+      <h1 className="sr-only">{view.title}</h1>
+      {[['', 'Recentes'], ['entrada', 'Caixa de entrada'], ['favoritas', 'Favoritas'], ['arquivadas', 'Arquivadas']].map(([id, label]) => (
+        <Link key={id} to={id ? `/?visao=${id}` : '/'} replace aria-current={(params.get('visao') ?? '') === id ? 'page' : undefined}>{label}</Link>
+      ))}
+    </nav>
+  )
   return (
     <div className="page">
       <QuickCapture />
-      <NoteList title={view.title} filters={view.filters} empty={view.empty} onIntent={warm} />
+      <NoteList title={view.title} heading={tabs || undefined} filters={view.filters} empty={view.empty} onIntent={warm} />
     </div>
   )
 }

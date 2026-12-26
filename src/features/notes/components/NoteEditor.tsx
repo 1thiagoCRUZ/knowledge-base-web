@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { PaperDate } from '../../../components/ui/PaperDate'
 import { toast } from '../../../lib/toast'
 import type { Category, Note, Tag } from '../../../types/api'
 import { useCreateNote, useUpdateNote } from '../api'
@@ -27,6 +28,7 @@ export function NoteEditor({ note, initialTitle = '', categories, tags, preview,
   })
   const [tagIds, setTagIds] = useState(note?.tags.map((t) => t.id) ?? [])
   const [showPreview, setShowPreview] = useState(false)
+  const [today] = useState(() => new Date().toISOString())
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value }))
   const dirty = form.title !== (note?.title ?? initialTitle) || form.content !== (note?.content ?? '')
 
@@ -69,16 +71,20 @@ export function NoteEditor({ note, initialTitle = '', categories, tags, preview,
             <button type="submit" className="btn primary" disabled={create.isPending || update.isPending}>Salvar nota</button>
           </div>
         </div>
-        <label className="sr-only" htmlFor="title">Título</label>
-        <input id="title" className={`input ${s.titleInput}`} placeholder="Título da nota…" required maxLength={255} value={form.title} onChange={set('title')} />
-        {showPreview ? (
-          <div className="panel">{preview(form.content)}</div>
-        ) : (
-          <>
-            <label className="sr-only" htmlFor="content">Conteúdo em Markdown</label>
-            <textarea id="content" className={`input ${s.content}`} placeholder="Escreva em Markdown. Use [[Título]] para ligar notas." value={form.content} onChange={set('content')} />
-          </>
-        )}
+        <div className={`paper ${s.sheet}`}>
+          <PaperDate iso={note?.createdAt ?? today} label={note ? 'Criada em' : 'Hoje'} />
+          <label className="sr-only" htmlFor="title">Título</label>
+          {/* Área de texto para o título comprido descer de linha; Enter não cria parágrafo. */}
+          <textarea id="title" rows={1} className={s.titleInput} placeholder="Título da nota…" required maxLength={255} value={form.title}
+            onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault() }}
+            onChange={(e) => setForm((f) => ({ ...f, title: e.target.value.replace(/\n/g, ' ') }))} />
+          {showPreview ? preview(form.content) : (
+            <>
+              <label className="sr-only" htmlFor="content">Conteúdo em Markdown</label>
+              <textarea id="content" className={s.content} placeholder="Escreva em Markdown. Use [[Título]] para ligar notas." value={form.content} onChange={set('content')} />
+            </>
+          )}
+        </div>
       </div>
       <aside className="stack">
         <div className="panel stack">

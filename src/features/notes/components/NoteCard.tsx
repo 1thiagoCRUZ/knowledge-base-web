@@ -18,8 +18,9 @@ export function NoteCard({ note, onIntent }: { note: Note; onIntent?: (id: numbe
     <button type="button" popoverTarget={menu} popoverTargetAction="hide" onClick={run}>{icon} {label}</button>
   )
   return (
-    <article className={`tinted ${s.card}`} data-hue={hueOf(note.categoryId)}>
+    <article className={s.card} data-hue={hueOf(note.categoryId)}>
       <h3 className={s.title}>
+        <span className="dot" data-hue={hueOf(note.categoryId)} />
         <Link to={`/notas/${note.id}`} onPointerEnter={warm} onFocus={warm}>{note.title}</Link>
         {note.isPinned && <Pin size={14} aria-label="Fixada" />}
         {note.isFavorite && <Star size={14} aria-label="Favorita" />}

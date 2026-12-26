@@ -1,16 +1,20 @@
 # Design
 
-**Produto:** caderno de estudos (second brain) de usuário único. Modo Operar; Ler na tela da nota.
+**Produto:** caderno de estudos de usuário único. Modo Operar; Ler na tela da página.
 
-**Referência visual:** https://id-preview--9353ea03-358c-4c3c-9b19-3ef98c824de8.lovable.app/dashboard
-Segue dela: barra no topo, sidebar de coleções só no início, cards tingidos por categoria com grade/lista,
-tela de aula em três colunas, widget de Pomodoro flutuante, webhook em abas.
-Não copiado porque a API não tem: curtidas, comentários, visualizações, sugestões da comunidade,
-roadmap público com votos, Explorar, player de música, assistente de IA, scripts/sandbox/desafios.
+**Ideia:** um caderno calmo. Folha pontilhada (o usuário gosta) e virada de página; sem argolas ou abas
+de enfeite. A referência do Lovable é só inspiração.
 
-**Tokens** (`src/styles/base.css`): fundo `220 25% 6%`, card `220 25% 9%`, preenchimento/linha `217 32% 17%`,
-ação `217 90% 55%`, raio 12px. Tema claro com os mesmos papéis. Tom do card por categoria (`data-hue`).
+- Usar a largura da tela: listas e grades em várias colunas, painel lateral (`.split`) para formulários e
+  informação de apoio. Nada de coluna estreita centralizada.
+- Um menu só, lateral clara. Categoria é uma bolinha de cor. Flashcards são fichas que viram.
+- Toda página de nota (ler, editar, criar) é uma folha pautada com margem e data no topo (`.paper`, `PaperDate`).
+  Ações ficam fora do papel. Dentro dele tudo na vertical é múltiplo de 2rem.
+- Tema claro por padrão; escuro disponível.
 
-**Fonte:** Source Sans 3 (a referência usa outra; Inter está vetada).
+**Movimento:** virar a folha ao mudar de página (View Transitions, 620 ms), ficha que vira em 3D, ficha que
+levanta no hover. Trocar de aba ou digitar na busca não vira a folha. `prefers-reduced-motion` desliga tudo.
 
-**Detalhe marcante:** grafo de ligações e a coluna "Conexões" ao lado da aula.
+**Fonte:** Source Sans 3; código em Comic Mono (cara de escrito à mão), sem caixa. Inter está vetada.
+
+Tokens em `src/styles/base.css`.

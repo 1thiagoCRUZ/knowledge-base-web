@@ -50,14 +50,18 @@ export function Progress() {
             <p className="panel">
               Sequência atual de <strong>{plural(streak.current, 'dia', 'dias')}</strong> (recorde: {streak.longest}). No período: {duration(totals.focusMinutes)} de foco, {plural(totals.flashcardReviews, 'cartão revisado', 'cartões revisados')}, {plural(totals.topicsCompleted, 'tópico concluído', 'tópicos concluídos')}, {plural(totals.notesReviewed, 'nota relida', 'notas relidas')}, em {plural(totals.activeDays, 'dia ativo', 'dias ativos')}.
             </p>
+            <div className="split">
             <div className="panel"><Bars days={daily} metric={metric} /></div>
+            <aside className="stack">
             {[['Foco por plano', byPlan.map((p) => [p.title, p.focusMinutes])], ['Foco por tag', byTag.map((t) => [t.name ?? t.slug ?? '', t.focusMinutes])]].map(([title, rows]) =>
               (rows as [string, number][]).length > 0 && (
                 <section key={title as string} className="stack">
                   <h2>{title as string}</h2>
-                  <ul className="list">{(rows as [string, number][]).map(([name, minutes]) => <li key={name} className="spread"><span>{name}</span><span className="num">{duration(minutes)}</span></li>)}</ul>
+                  <ul className="list single">{(rows as [string, number][]).map(([name, minutes]) => <li key={name} className="spread"><span>{name}</span><span className="num">{duration(minutes)}</span></li>)}</ul>
                 </section>
               ))}
+            </aside>
+            </div>
           </>
         )}
       </Loaded>

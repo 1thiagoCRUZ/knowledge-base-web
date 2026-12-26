@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import { Layout } from './layout/Layout'
 import { RouteError } from './layout/RouteError'
 
@@ -21,8 +21,9 @@ export const router = createBrowserRouter([
           { path: 'webhooks', lazy: lazy(() => import('./routes/webhooks')) },
           { path: 'planos', lazy: lazy(() => import('./routes/plans')) },
           { path: 'planos/:id', lazy: lazy(() => import('./routes/plan')) },
-          { path: 'revisar', lazy: lazy(() => import('./routes/review')) },
-          { path: 'cartoes', lazy: lazy(() => import('./routes/cards')) },
+          { path: 'flashcards', lazy: lazy(() => import('./routes/flashcards')) },
+          { path: 'revisar', element: <Navigate to="/flashcards" replace /> },
+          { path: 'cartoes', element: <Navigate to="/flashcards?aba=cartoes" replace /> },
           { path: 'grafo', lazy: lazy(() => import('./routes/graph')) },
           { path: 'diario', lazy: lazy(() => import('./routes/daily')) },
           { path: 'foco', lazy: lazy(() => import('./routes/focus')) },
@@ -38,3 +39,11 @@ export const router = createBrowserRouter([
     ],
   },
 ])
+
+/**
+ * Toda troca de página usa View Transitions (a virada de folha). Digitar na busca
+ * ou trocar de aba substitui o histórico e não vira a página.
+ */
+const navigate = router.navigate.bind(router)
+router.navigate = ((to, options) =>
+  typeof to === 'number' || to === null ? navigate(to) : navigate(to, { ...options, viewTransition: !options?.replace })) as typeof router.navigate

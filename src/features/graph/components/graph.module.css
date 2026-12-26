@@ -1,10 +1,14 @@
-.wrap { display: grid; gap: 0.5rem; min-width: 0; }
-.scroll { overflow: auto; max-height: 72vh; }
-.graph { display: block; height: auto; }
-.graph line { stroke: var(--muted); stroke-opacity: 0.3; stroke-width: 1.5; }
+.wrap { position: relative; min-width: 0; height: max(24rem, calc(100dvh - 11rem)); }
+.compact { height: 18rem; }
+.graph { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.graph:active { cursor: grabbing; }
+.graph a { cursor: pointer; transition: opacity 150ms ease; }
+.graph line { stroke: var(--muted); stroke-opacity: 0.35; stroke-width: 1.5; transition: opacity 150ms ease; }
+.graph line.active { stroke: var(--link); stroke-opacity: 1; }
+.graph .dim { opacity: 0.18; }
 .graph circle { fill: hsl(var(--h) 65% 55%); }
 .graph circle[data-hue='0'] { fill: var(--muted); }
 .graph circle.ghost { fill: var(--bg); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 3; }
 .graph circle.current { stroke: var(--text); stroke-width: 3; }
 .graph text { fill: var(--text); font-size: 13px; text-anchor: middle; }
-.graph a:hover text { text-decoration: underline; }
+.controls { position: absolute; right: 0.25rem; bottom: 0.25rem; display: flex; gap: 0.25rem; }

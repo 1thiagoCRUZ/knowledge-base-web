@@ -26,7 +26,7 @@ export function Deliveries() {
         {({ data, meta }) => (
           <>
             {data.length === 0 && <Empty>Nada recebido ainda. Veja na aba "Como enviar" o que configurar no n8n.</Empty>}
-            <ul className="list">
+            <ul className="list single">
               {data.map((d) => {
                 const good = d.outcome === 'created' || d.outcome === 'updated'
                 return (

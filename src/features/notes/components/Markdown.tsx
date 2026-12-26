@@ -1,3 +1,4 @@
+import '@fontsource/comic-mono/latin-400.css'
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Link } from 'react-router'
