@@ -1,0 +1,13 @@
+.box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 14px 18px; margin-bottom: 14px; }
+.error { border-color: var(--danger); color: var(--danger); }
+.head { display: flex; justify-content: space-between; gap: 12px; }
+.time { font-variant-numeric: tabular-nums; color: var(--muted); }
+.steps { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 6px; }
+.steps li { display: flex; align-items: center; gap: 10px; }
+.steps li[data-state='todo'] { color: var(--muted); }
+.steps li[data-state='current'] { font-weight: 600; }
+.mark { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
+.steps li[data-state='done'] .mark { border-color: var(--ok); color: var(--ok); }
+.steps li[data-state='current'] .mark { border-color: var(--primary); color: var(--primary); }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }

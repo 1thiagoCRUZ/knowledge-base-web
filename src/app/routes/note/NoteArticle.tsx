@@ -1,14 +1,18 @@
 import { Archive, Check, Pencil, Pin, Presentation, Sparkles, Star, Timer, Trash2 } from 'lucide-react'
+import { useQueryClient } from '@tanstack/react-query'
+import { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { PaperDate } from '../../../components/ui/PaperDate'
 import { useLinks } from '../../../features/notes/api'
 import { Markdown } from '../../../features/notes/components/Markdown'
 import { useNoteActions } from '../../../features/notes/components/useNoteActions'
-import { useGenerateSlides } from '../../../features/slides/api'
+import { useSlidesJob, useStartSlides } from '../../../features/slides/api'
+import { SlidesProgress } from '../../../features/slides/components/SlidesProgress'
 import { isDeck } from '../../../features/slides/parse'
 import { useTimer } from '../../../features/pomodoro/timer'
 import { renderAttachment } from '../../renderAttachment'
 import { shortDate } from '../../../lib/format'
+import { NOTE_KEYS } from '../../../lib/query'
 import { toast } from '../../../lib/toast'
 import type { Note } from '../../../types/api'
 import s from './note.module.css'
@@ -18,17 +22,24 @@ export function NoteArticle({ note, onEdit }: { note: Note; onEdit: () => void }
   const timer = useTimer()
   const navigate = useNavigate()
   const links = useLinks(note.id)
-  const slides = useGenerateSlides()
   const deck = isDeck(note.content)
+  const job = useSlidesJob(note.id).data
+  const start = useStartSlides()
+  const generating = start.isPending || job?.status === 'running'
+  const client = useQueryClient()
+  const watching = useRef<number | null>(null)
 
-  function generate() {
-    slides.mutate(note.id, {
-      onSuccess: (created) => {
-        toast('Slides criados. Revise antes de apresentar.')
-        void navigate(`/notas/${created.id}`)
-      },
-    })
-  }
+  // Só abre os slides sozinho para quem ficou na nota esperando.
+  useEffect(() => {
+    if (job?.status === 'running') watching.current = note.id
+    if (job?.status !== 'done') return
+    for (const queryKey of NOTE_KEYS) void client.invalidateQueries({ queryKey })
+    if (watching.current !== note.id) return
+    watching.current = null
+    toast('Slides criados. Revise antes de apresentar.')
+    void navigate(`/notas/${job.noteId}`)
+  }, [job, note.id, client, navigate])
+
   return (
     <article className={s.article}>
       <div className={s.bar}>
@@ -39,8 +50,8 @@ export function NoteArticle({ note, onEdit }: { note: Note; onEdit: () => void }
         <div className="row">
           {note.status === 'inbox' && <button type="button" className="btn primary" onClick={() => actions.approve(note)}><Check size={16} /> Aprovar</button>}
           {!deck && note.content.trim() && (
-            <button type="button" className="btn" disabled={slides.isPending} title="O texto desta nota é enviado ao Gemini" onClick={generate}>
-              <Sparkles size={15} /> {slides.isPending ? 'Gerando slides…' : 'Gerar slides'}
+            <button type="button" className="btn" disabled={generating} title="O texto desta nota é enviado ao Gemini" onClick={() => start.mutate(note.id)}>
+              <Sparkles size={15} /> {generating ? 'Gerando slides…' : 'Gerar slides'}
             </button>
           )}
           {deck && <Link className="btn" to={`/apresentar/${note.id}`}><Presentation size={15} /> Apresentar</Link>}
@@ -52,6 +63,7 @@ export function NoteArticle({ note, onEdit }: { note: Note; onEdit: () => void }
           <button type="button" className="btn icon" aria-label="Mover para a lixeira" title="Mover para a lixeira" onClick={() => actions.remove(note, () => navigate('/'))}><Trash2 size={18} /></button>
         </div>
       </div>
+      {!deck && <SlidesProgress job={job} />}
       <div className={`paper ${s.sheet}`}>
         <PaperDate iso={note.createdAt} label="Criada em" />
         <h1 className={s.title}>{note.title}</h1>
