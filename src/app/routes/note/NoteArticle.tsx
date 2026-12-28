@@ -1,13 +1,15 @@
-import { Archive, Check, Pencil, Pin, Presentation, Star, Timer, Trash2 } from 'lucide-react'
+import { Archive, Check, Pencil, Pin, Presentation, Sparkles, Star, Timer, Trash2 } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { PaperDate } from '../../../components/ui/PaperDate'
 import { useLinks } from '../../../features/notes/api'
 import { Markdown } from '../../../features/notes/components/Markdown'
 import { useNoteActions } from '../../../features/notes/components/useNoteActions'
+import { useGenerateSlides } from '../../../features/slides/api'
 import { isDeck } from '../../../features/slides/parse'
 import { useTimer } from '../../../features/pomodoro/timer'
 import { renderAttachment } from '../../renderAttachment'
 import { shortDate } from '../../../lib/format'
+import { toast } from '../../../lib/toast'
 import type { Note } from '../../../types/api'
 import s from './note.module.css'
 
@@ -16,6 +18,17 @@ export function NoteArticle({ note, onEdit }: { note: Note; onEdit: () => void }
   const timer = useTimer()
   const navigate = useNavigate()
   const links = useLinks(note.id)
+  const slides = useGenerateSlides()
+  const deck = isDeck(note.content)
+
+  function generate() {
+    slides.mutate(note.id, {
+      onSuccess: (created) => {
+        toast('Slides criados. Revise antes de apresentar.')
+        void navigate(`/notas/${created.id}`)
+      },
+    })
+  }
   return (
     <article className={s.article}>
       <div className={s.bar}>
@@ -25,7 +38,12 @@ export function NoteArticle({ note, onEdit }: { note: Note; onEdit: () => void }
         </p>
         <div className="row">
           {note.status === 'inbox' && <button type="button" className="btn primary" onClick={() => actions.approve(note)}><Check size={16} /> Aprovar</button>}
-          {isDeck(note.content) && <Link className="btn" to={`/apresentar/${note.id}`}><Presentation size={15} /> Apresentar</Link>}
+          {!deck && note.content.trim() && (
+            <button type="button" className="btn" disabled={slides.isPending} title="O texto desta nota é enviado ao Gemini" onClick={generate}>
+              <Sparkles size={15} /> {slides.isPending ? 'Gerando slides…' : 'Gerar slides'}
+            </button>
+          )}
+          {deck && <Link className="btn" to={`/apresentar/${note.id}`}><Presentation size={15} /> Apresentar</Link>}
           <button type="button" className="btn" onClick={onEdit}><Pencil size={15} /> Editar</button>
           <button type="button" className="btn icon" aria-label="Focar nesta nota" title="Focar nesta nota" onClick={() => timer.start({ articleId: note.id, label: note.title })}><Timer size={18} /></button>
           <button type="button" className="btn icon" aria-label="Favorita" title="Favorita" aria-pressed={note.isFavorite} onClick={() => actions.favorite(note)}><Star size={18} /></button>
