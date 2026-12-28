@@ -5,8 +5,6 @@ export type Model = (typeof MODELS)[number]
 export interface Card { title: string; kicker: string; featured: boolean; body: string }
 export interface SlideData { model: Model; kicker: string; title: string; intro: string; cards: Card[] }
 
-export const isDeck = (content: string) => /<!--\s*tema:\s*[\w-]+\s*-->/.test(content)
-
 /** Quebra em linhas que satisfazem `at`, ignorando o que está dentro de blocos de código. */
 function split(lines: string[], at: (line: string) => boolean) {
   const parts: { head: string; lines: string[] }[] = [{ head: '', lines: [] }]
@@ -20,6 +18,12 @@ function split(lines: string[], at: (line: string) => boolean) {
   return parts
 }
 
+/** Só vale o tema escrito fora de bloco de código. */
+export const isDeck = (content: string) => split(content.split(/\r?\n/), (line) => /^\s*<!--\s*tema:\s*[\w-]+\s*-->/.test(line)).length > 1
+
+/** "Seção" e "Cartões" valem o mesmo que "secao" e "cartoes". */
+const plain = (word: string) => word.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+
 function card(head: string, lines: string[]): Card {
   let title = head.slice(3).trim()
   const featured = /\{destaque\}$/.test(title)
@@ -31,8 +35,9 @@ function card(head: string, lines: string[]): Card {
 function slide(source: string[]): SlideData {
   let model: Model = 'conteudo'
   const lines = source.filter((line) => {
-    const found = /^\s*<!--\s*(modelo|tema):\s*([\w-]+)\s*-->\s*$/.exec(line)
-    if (found?.[1] === 'modelo' && (MODELS as readonly string[]).includes(found[2]!)) model = found[2] as Model
+    const found = /^\s*<!--\s*(modelo|tema):\s*([^\s>]+)\s*-->\s*$/.exec(line)
+    const name = plain(found?.[2] ?? '')
+    if (found?.[1] === 'modelo' && (MODELS as readonly string[]).includes(name)) model = name as Model
     return !found
   })
   const [start, ...cards] = split(lines, (line) => line.startsWith('## '))

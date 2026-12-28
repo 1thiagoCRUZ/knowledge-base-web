@@ -1,4 +1,4 @@
-import { parseDeck } from '../features/slides/parse'
+import { isDeck, parseDeck } from '../features/slides/parse'
 import { describe, expect, it } from 'vitest'
 import { monthDays, shiftMonth } from '../features/daily/calendar'
 import { headings, slugify, withWikiLinks } from '../features/notes/components/wikilinks'
@@ -44,5 +44,14 @@ describe('slides', () => {
     expect(rest).toHaveLength(0)
     expect(a).toMatchObject({ model: 'capa', kicker: 'Aula 1', title: 'Título' })
     expect(b!.cards).toEqual([{ kicker: 'HOJE', title: 'HTML', featured: true, body: '```\n---\n## não é cartão\n```' }])
+  })
+})
+
+describe('slides com entrada torta', () => {
+  it('aceita modelo com acento e ignora o tema citado em código', () => {
+    expect(parseDeck('<!-- modelo: Seção -->\n# A')[0]!.model).toBe('secao')
+    expect(isDeck('<!-- tema: ondas -->\n# A')).toBe(true)
+    expect(isDeck('```\n<!-- tema: ondas -->\n```')).toBe(false)
+    expect(parseDeck('<!-- tema: ondas -->\n')).toHaveLength(0)
   })
 })

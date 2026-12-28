@@ -16,11 +16,18 @@
 .footerWave { position: absolute; left: 0; bottom: 0; width: 1920px; height: 150px; }
 .kicker, .cardKicker { color: #3b41a1; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
 
-.body { position: absolute; inset: 120px 129px 150px; display: flex; flex-direction: column; gap: 44px; }
-.slide[data-kind='body'] h1 { font-size: 60px; padding-bottom: 18px; border-bottom: 3px solid #0049ab; width: 1398px; }
+.body { position: absolute; inset: 120px 129px 150px; display: flex; flex-direction: column; overflow: hidden; }
+.fit { display: flex; flex-direction: column; flex-shrink: 0; gap: 44px; zoom: var(--fit); }
+.warning { position: absolute; left: 24px; bottom: 24px; padding: 8px 20px; border-radius: 10px; background: #a3202f; color: #fff; font-size: 26px; }
+.slide .warning { margin: 0; }
+.slide h3 { margin: 0; color: #0049ab; font-size: 34px; font-weight: 600; }
+.slide[data-kind='body'] h1 { font-size: 60px; padding-bottom: 18px; border-bottom: 3px solid #0049ab; width: calc(1398px / var(--fit)); }
+.slide h1 code, .slide h2 code { color: inherit; }
+.slide[data-kind='body'] h1 strong, .slide h1 strong, .slide h2 strong { color: inherit; font-weight: inherit; }
 .intro { display: flex; flex-direction: column; gap: 32px; }
 
-.slide[data-kind='title'] .body { inset: 0 auto 0 129px; width: 1100px; justify-content: center; gap: 30px; }
+.slide[data-kind='title'] .body { inset: 60px auto 60px 129px; width: 1100px; justify-content: safe center; }
+.slide[data-kind='title'] .fit { gap: 30px; }
 .slide[data-kind='title'] h1 { font-size: 126px; line-height: 1.1; }
 .slide[data-kind='title'] .intro { color: #0049ab; font-size: 40px; }
 .slide[data-model='pergunta'] { background: #eef2fb; }
@@ -57,8 +64,9 @@
 .slide[data-model='tabela'] .intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(700px, 1fr)); gap: 44px; align-items: start; }
 
 /* Linha do tempo: os cartões viram marcos sobre um traço. */
-.slide[data-model='linha'] .cards { position: relative; }
-.slide[data-model='linha'] .cards::before { content: ''; position: absolute; left: 0; right: 0; top: 19px; height: 4px; background: #cdd6f0; }
+/* cada marco desenha o seu pedaço do traço, então a linha acompanha quando quebra */
+.slide[data-model='linha'] .card::after { content: ''; position: absolute; left: 42px; right: -32px; top: 19px; height: 4px; background: #cdd6f0; }
+.slide[data-model='linha'] .card:last-child::after { right: 0; }
 .slide[data-model='linha'] .card { position: relative; background: none; padding: 72px 0 0; font-size: 26px; }
 .slide[data-model='linha'] .card::before { content: ''; position: absolute; top: 0; left: 0; width: 42px; height: 42px; border-radius: 14px; background: #0049ab; }
 .slide[data-model='linha'] .card[data-featured='true'] { color: inherit; }
@@ -77,5 +85,5 @@
   .stage { position: static; translate: none; scale: none; height: auto; }
   .page { position: static; visibility: visible; page: slide; break-after: page; }
   .page:last-child { break-after: auto; }
-  .controls { display: none; }
+  .controls, .warning { display: none; }
 }

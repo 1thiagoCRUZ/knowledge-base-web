@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight, Maximize, Printer, X } from 'lucide-react'
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { parseDeck } from '../parse'
-import { Slide, type RenderAttachment } from './Slide'
+import { Slide } from './Slide'
+import type { RenderAttachment } from './Text'
 import s from './slides.module.css'
 import '@fontsource/poppins/400.css'
 import '@fontsource/poppins/600.css'
@@ -39,6 +40,15 @@ export function Deck({ content, index, onIndex, onExit, attachment }: Props) {
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [current, last, onIndex, onExit])
+
+  if (!slides.length) {
+    return (
+      <main className="page">
+        <p>Esta nota ainda não tem slides. Escreva o conteúdo depois da linha do tema.</p>
+        <button type="button" className="btn" onClick={onExit}>Voltar para a nota</button>
+      </main>
+    )
+  }
 
   return (
     <main className={s.deck}>

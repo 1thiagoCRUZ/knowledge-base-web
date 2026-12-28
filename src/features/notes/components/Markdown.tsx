@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Link } from 'react-router'
+import { remarkNoComments } from '../../../lib/remarkNoComments'
 import { slugify, withWikiLinks } from './wikilinks'
 import s from './notes.module.css'
 
@@ -23,7 +24,7 @@ export function Markdown({ content, links = [], preview, attachment }: Props) {
   return (
     <div className={s.prose}>
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkNoComments]}
         urlTransform={(url) => (url.startsWith('wiki:') || /^attachment:\d+$/.test(url) ? url : defaultUrlTransform(url))}
         components={{
           h2: ({ children }) => <h2 id={slugify(textOf(children))}>{children}</h2>,
