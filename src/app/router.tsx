@@ -7,6 +7,8 @@ import { RouteError } from './layout/RouteError'
 const lazy = (load: () => Promise<{ default: ComponentType }>) => async () => ({ Component: (await load()).default })
 
 export const router = createBrowserRouter([
+  // Apresentação ocupa a tela toda, sem o menu do caderno.
+  { path: 'apresentar/:id', lazy: lazy(() => import('./routes/present')), errorElement: <RouteError />, HydrateFallback: () => null },
   {
     element: <Layout />,
     HydrateFallback: () => null,

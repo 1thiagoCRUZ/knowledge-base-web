@@ -1,3 +1,4 @@
+import { parseDeck } from '../features/slides/parse'
 import { describe, expect, it } from 'vitest'
 import { monthDays, shiftMonth } from '../features/daily/calendar'
 import { headings, slugify, withWikiLinks } from '../features/notes/components/wikilinks'
@@ -34,5 +35,14 @@ describe('datas e URL', () => {
   })
   it('ignora filtros vazios', () => {
     expect(query({ a: '', b: undefined, c: false, d: 2 })).toBe('?c=false&d=2')
+  })
+})
+
+describe('slides', () => {
+  it('separa por --- e cartões por ##, sem cortar dentro de código', () => {
+    const [a, b, ...rest] = parseDeck(['<!-- tema: ondas -->', '<!-- modelo: capa -->', 'Aula 1', '# Título', '---', '# Código', '## HOJE | HTML {destaque}', '```', '---', '## não é cartão', '```'].join('\n'))
+    expect(rest).toHaveLength(0)
+    expect(a).toMatchObject({ model: 'capa', kicker: 'Aula 1', title: 'Título' })
+    expect(b!.cards).toEqual([{ kicker: 'HOJE', title: 'HTML', featured: true, body: '```\n---\n## não é cartão\n```' }])
   })
 })

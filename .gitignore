@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Marca de quem apresenta: fica só na máquina
+src/features/slides/temas/*/local/

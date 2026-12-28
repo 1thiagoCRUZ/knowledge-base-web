@@ -11,7 +11,7 @@
       "rules": {
         "no-restricted-imports": ["error", { "patterns": [
           { "regex": "/app/", "message": "Feature não importa de app/." },
-          { "regex": "^(\\.\\./)+(features/)?(account|attachments|auth|daily|graph|integrations|notes|pomodoro|review|search|stats|study-plans|taxonomy)/", "message": "Feature não importa outra feature. Combine as duas na rota, em app/." }
+          { "regex": "^(\\.\\./)+(features/)?(account|attachments|auth|daily|graph|integrations|notes|pomodoro|review|search|slides|stats|study-plans|taxonomy)/", "message": "Feature não importa outra feature. Combine as duas na rota, em app/." }
         ] }]
       }
     },
