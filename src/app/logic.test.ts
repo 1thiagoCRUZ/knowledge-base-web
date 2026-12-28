@@ -1,3 +1,4 @@
+import { encodeWav } from '../features/audio/wav'
 import { isDeck, parseDeck } from '../features/slides/parse'
 import { describe, expect, it } from 'vitest'
 import { monthDays, shiftMonth } from '../features/daily/calendar'
@@ -53,5 +54,14 @@ describe('slides com entrada torta', () => {
     expect(isDeck('<!-- tema: ondas -->\n# A')).toBe(true)
     expect(isDeck('```\n<!-- tema: ondas -->\n```')).toBe(false)
     expect(parseDeck('<!-- tema: ondas -->\n')).toHaveLength(0)
+  })
+})
+
+describe('wav', () => {
+  it('monta o cabeçalho que a API espera', () => {
+    const view = new DataView(encodeWav(new Float32Array([0, 1, -1])))
+    expect(view.byteLength).toBe(50)
+    expect([view.getUint16(20, true), view.getUint16(22, true), view.getUint32(24, true), view.getUint16(34, true)]).toEqual([1, 1, 16000, 16])
+    expect([view.getInt16(44, true), view.getInt16(46, true), view.getInt16(48, true)]).toEqual([0, 32767, -32768])
   })
 })

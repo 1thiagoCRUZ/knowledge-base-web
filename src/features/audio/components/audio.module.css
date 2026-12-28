@@ -1,0 +1,4 @@
+.audio { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+.recording { color: var(--danger); font-variant-numeric: tabular-nums; }
+.review { display: grid; gap: 0.5rem; }
+.review textarea { width: 100%; resize: vertical; }
