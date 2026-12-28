@@ -1,4 +1,4 @@
-import { LayoutGrid, List } from 'lucide-react'
+import { SquaresFourIcon, ListBulletsIcon } from '@phosphor-icons/react'
 import { useState, type ReactNode } from 'react'
 import { Empty, Loaded } from '../../../components/ui/State'
 import { useNotes, type NoteFilters } from '../api'
@@ -19,8 +19,8 @@ export function NoteList({ title, heading, filters, empty, onIntent }: Props) {
       <div className="spread">
         {heading ?? <h1>{title} {notes.data && <span className="muted small num">{notes.data.total}</span>}</h1>}
         <div className="segmented">
-          <button type="button" aria-label="Ver em grade" aria-pressed={view === 'grid'} onClick={() => choose('grid')}><LayoutGrid size={16} /></button>
-          <button type="button" aria-label="Ver em lista" aria-pressed={view === 'list'} onClick={() => choose('list')}><List size={16} /></button>
+          <button type="button" aria-label="Ver em grade" aria-pressed={view === 'grid'} onClick={() => choose('grid')}><SquaresFourIcon size={16} /></button>
+          <button type="button" aria-label="Ver em lista" aria-pressed={view === 'list'} onClick={() => choose('list')}><ListBulletsIcon size={16} /></button>
         </div>
       </div>
       <Loaded query={notes}>

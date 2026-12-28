@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Pencil, Timer, Trash2 } from 'lucide-react'
+import { ArrowDownIcon, ArrowUpIcon, PencilSimpleIcon, TimerIcon, TrashIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { ConfirmButton } from '../../../components/ui/Confirm'
@@ -53,13 +53,13 @@ export function TopicRow({ planId, topic, number, move, onFocus }: Props) {
         <td>{topic.articleId ? <Link to={`/notas/${topic.articleId}`}>abrir</Link> : <span className="muted">—</span>}</td>
         <td>
           <div className={s.actions}>
-            <button type="button" className="btn icon" aria-label={`Focar em ${topic.title}`} title="Focar" onClick={() => onFocus(topic)}><Timer size={15} /></button>
+            <button type="button" className="btn icon" aria-label={`Focar em ${topic.title}`} title="Focar" onClick={() => onFocus(topic)}><TimerIcon size={15} /></button>
             {move && <>
-              <button type="button" className="btn icon" aria-label="Subir" disabled={!move.up} onClick={move.up}><ArrowUp size={15} /></button>
-              <button type="button" className="btn icon" aria-label="Descer" disabled={!move.down} onClick={move.down}><ArrowDown size={15} /></button>
+              <button type="button" className="btn icon" aria-label="Subir" disabled={!move.up} onClick={move.up}><ArrowUpIcon size={15} /></button>
+              <button type="button" className="btn icon" aria-label="Descer" disabled={!move.down} onClick={move.down}><ArrowDownIcon size={15} /></button>
             </>}
-            <button type="button" className="btn icon" aria-label="Editar tópico" aria-pressed={editing} onClick={() => setEditing(!editing)}><Pencil size={15} /></button>
-            <ConfirmButton className="btn icon" title="Excluir tópico" label={<Trash2 size={15} />} question={`Excluir o tópico "${topic.title}"?`} confirm="Excluir" onConfirm={() => remove.mutate(topic.id)} />
+            <button type="button" className="btn icon" aria-label="Editar tópico" aria-pressed={editing} onClick={() => setEditing(!editing)}><PencilSimpleIcon size={15} /></button>
+            <ConfirmButton className="btn icon" title="Excluir tópico" label={<TrashIcon size={15} />} question={`Excluir o tópico "${topic.title}"?`} confirm="Excluir" onConfirm={() => remove.mutate(topic.id)} />
           </div>
         </td>
       </tr>

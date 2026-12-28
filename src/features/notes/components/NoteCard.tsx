@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, Check, EllipsisVertical, Pin, Star, Trash2 } from 'lucide-react'
+import { ArchiveIcon, BoxArrowUpIcon, CheckIcon, DotsThreeVerticalIcon, PushPinIcon, StarIcon, TrashIcon } from '@phosphor-icons/react'
 import { useId } from 'react'
 import { Link } from 'react-router'
 import { excerpt, hueOf, shortDate } from '../../../lib/format'
@@ -22,8 +22,8 @@ export function NoteCard({ note, onIntent }: { note: Note; onIntent?: (id: numbe
       <h3 className={s.title}>
         <span className="dot" data-hue={hueOf(note.categoryId)} />
         <Link to={`/notas/${note.id}`} onPointerEnter={warm} onFocus={warm}>{note.title}</Link>
-        {note.isPinned && <Pin size={14} aria-label="Fixada" />}
-        {note.isFavorite && <Star size={14} aria-label="Favorita" />}
+        {note.isPinned && <PushPinIcon size={14} weight="fill" aria-label="Fixada" />}
+        {note.isFavorite && <StarIcon size={14} weight="fill" aria-label="Favorita" />}
       </h3>
       <p className="small muted">
         {shortDate(note.updatedAt)} • {note.source === 'n8n' ? 'Gerada pela IA' : note.category?.name ?? 'Sem categoria'}
@@ -36,16 +36,16 @@ export function NoteCard({ note, onIntent }: { note: Note; onIntent?: (id: numbe
           {note.tags.slice(0, 3).map((t) => <Link className="pill" key={t.id} to={`/?tag=${encodeURIComponent(t.slug)}`}>#{t.slug}</Link>)}
         </div>
         {note.status === 'inbox' && (
-          <button type="button" className="btn" onClick={() => actions.approve(note)}><Check size={15} /> Aprovar</button>
+          <button type="button" className="btn" onClick={() => actions.approve(note)}><CheckIcon size={15} /> Aprovar</button>
         )}
-        <button type="button" className="btn icon" aria-label={`Ações de ${note.title}`} popoverTarget={menu}><EllipsisVertical size={16} /></button>
+        <button type="button" className="btn icon" aria-label={`Ações de ${note.title}`} popoverTarget={menu}><DotsThreeVerticalIcon size={16} /></button>
         <div id={menu} popover="auto" className={s.menu}>
-          {item(note.isFavorite ? 'Desfavoritar' : 'Favoritar', <Star size={15} />, () => actions.favorite(note))}
-          {item(note.isPinned ? 'Desafixar' : 'Fixar', <Pin size={15} />, () => actions.pin(note))}
+          {item(note.isFavorite ? 'Desfavoritar' : 'Favoritar', <StarIcon size={15} />, () => actions.favorite(note))}
+          {item(note.isPinned ? 'Desafixar' : 'Fixar', <PushPinIcon size={15} />, () => actions.pin(note))}
           {note.status === 'archived'
-            ? item('Desarquivar', <ArchiveRestore size={15} />, () => actions.archive(note))
-            : item('Arquivar', <Archive size={15} />, () => actions.archive(note))}
-          {item('Excluir', <Trash2 size={15} />, () => actions.remove(note))}
+            ? item('Desarquivar', <BoxArrowUpIcon size={15} />, () => actions.archive(note))
+            : item('Arquivar', <ArchiveIcon size={15} />, () => actions.archive(note))}
+          {item('Excluir', <TrashIcon size={15} />, () => actions.remove(note))}
         </div>
       </div>
     </article>

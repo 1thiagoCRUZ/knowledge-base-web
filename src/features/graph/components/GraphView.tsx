@@ -1,4 +1,4 @@
-import { Maximize, Minus, Plus } from 'lucide-react'
+import { CornersOutIcon, MinusIcon, PlusIcon } from '@phosphor-icons/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { hueOf } from '../../../lib/format'
@@ -71,9 +71,9 @@ export function GraphView({ data, current, compact = false }: { data: GraphData;
         </g>
       </svg>
       <div className={s.controls}>
-        <button type="button" className="btn icon" aria-label="Ampliar" onClick={() => zoomAt(middle, 1.3)}><Plus size={15} /></button>
-        <button type="button" className="btn icon" aria-label="Reduzir" onClick={() => zoomAt(middle, 1 / 1.3)}><Minus size={15} /></button>
-        <button type="button" className="btn icon" aria-label="Enquadrar tudo" onClick={fit}><Maximize size={15} /></button>
+        <button type="button" className="btn icon" aria-label="Ampliar" onClick={() => zoomAt(middle, 1.3)}><PlusIcon size={15} /></button>
+        <button type="button" className="btn icon" aria-label="Reduzir" onClick={() => zoomAt(middle, 1 / 1.3)}><MinusIcon size={15} /></button>
+        <button type="button" className="btn icon" aria-label="Enquadrar tudo" onClick={fit}><CornersOutIcon size={15} /></button>
       </div>
     </div>
   )

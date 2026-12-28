@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Maximize, Printer, X } from 'lucide-react'
+import { CaretLeftIcon, CaretRightIcon, CornersOutIcon, PrinterIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { parseDeck } from '../parse'
 import { Slide } from './Slide'
@@ -60,12 +60,12 @@ export function Deck({ content, index, onIndex, onExit, attachment }: Props) {
         ))}
       </div>
       <nav className={s.controls} aria-label="Controles da apresentação">
-        <button type="button" className="btn icon" aria-label="Sair da apresentação" title="Sair (Esc)" onClick={onExit}><X size={18} /></button>
-        <button type="button" className="btn icon" aria-label="Slide anterior" disabled={current === 0} onClick={() => onIndex(current - 1)}><ChevronLeft size={18} /></button>
+        <button type="button" className="btn icon" aria-label="Sair da apresentação" title="Sair (Esc)" onClick={onExit}><XIcon size={18} /></button>
+        <button type="button" className="btn icon" aria-label="Slide anterior" disabled={current === 0} onClick={() => onIndex(current - 1)}><CaretLeftIcon size={18} /></button>
         <span className="num" aria-live="polite">{current + 1} / {slides.length}</span>
-        <button type="button" className="btn icon" aria-label="Próximo slide" disabled={current === last} onClick={() => onIndex(current + 1)}><ChevronRight size={18} /></button>
-        <button type="button" className="btn icon" aria-label="Tela cheia" title="Tela cheia (F)" onClick={() => void document.documentElement.requestFullscreen()}><Maximize size={18} /></button>
-        <button type="button" className="btn icon" aria-label="Salvar em PDF" title="Salvar em PDF" onClick={() => window.print()}><Printer size={18} /></button>
+        <button type="button" className="btn icon" aria-label="Próximo slide" disabled={current === last} onClick={() => onIndex(current + 1)}><CaretRightIcon size={18} /></button>
+        <button type="button" className="btn icon" aria-label="Tela cheia" title="Tela cheia (F)" onClick={() => void document.documentElement.requestFullscreen()}><CornersOutIcon size={18} /></button>
+        <button type="button" className="btn icon" aria-label="Salvar em PDF" title="Salvar em PDF" onClick={() => window.print()}><PrinterIcon size={18} /></button>
       </nav>
     </main>
   )

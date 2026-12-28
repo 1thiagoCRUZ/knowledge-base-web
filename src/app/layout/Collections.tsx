@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { CaretDownIcon } from '@phosphor-icons/react'
 import { Link, useLocation } from 'react-router'
 import { useCategories, useTagTree } from '../../features/taxonomy/api'
 import { hueOf } from '../../lib/format'
@@ -28,13 +28,13 @@ export function Collections() {
   return (
     <nav aria-label="Coleções" className={s.collections}>
       <details open>
-        <summary>Categorias <ChevronDown size={15} /></summary>
+        <summary>Categorias <CaretDownIcon size={15} /></summary>
         {categories.data?.map((c) => (
           <Item key={c.id} to={`/?categoria=${c.id}`}><span className="dot" data-hue={hueOf(c.id)} />{c.name}</Item>
         ))}
       </details>
       <details>
-        <summary>Tags <ChevronDown size={15} /></summary>
+        <summary>Tags <CaretDownIcon size={15} /></summary>
         {tags.data && <Tags nodes={tags.data} />}
       </details>
     </nav>

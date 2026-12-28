@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { TrashIcon } from '@phosphor-icons/react'
 import { ConfirmButton } from '../../../components/ui/Confirm'
 import { Page } from '../../../components/ui/Page'
 import { Empty, Loaded } from '../../../components/ui/State'
@@ -59,7 +59,7 @@ export function FocusPage() {
                 {data.map((x) => (
                   <li key={x.id} className="row">
                     <span className="grow"><strong>{PHASE_LABEL[x.type]}</strong> <span className="muted small">{dateTime(x.startedAt)} · {duration(Math.round(x.durationSeconds / 60))}{!x.completed && ' · interrompida'}</span></span>
-                    <ConfirmButton className="btn icon" title="Excluir sessão" label={<Trash2 size={15} />} question="Excluir esta sessão do histórico?" confirm="Excluir" onConfirm={() => remove.mutate(x.id)} />
+                    <ConfirmButton className="btn icon" title="Excluir sessão" label={<TrashIcon size={15} />} question="Excluir esta sessão do histórico?" confirm="Excluir" onConfirm={() => remove.mutate(x.id)} />
                   </li>
                 ))}
               </ul>

@@ -1,4 +1,4 @@
-import { Pause, Pencil, Play, Trash2 } from 'lucide-react'
+import { PauseIcon, PencilSimpleIcon, PlayIcon, TrashIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { ConfirmButton } from '../../../components/ui/Confirm'
@@ -39,11 +39,11 @@ export function Deck() {
                       {item.suspended ? 'Suspensa' : `Revisar em ${shortDate(item.dueOn)}`}
                       {item.articleId && <> · <Link to={`/notas/${item.articleId}`}>ver página</Link></>}
                     </span>
-                    <button type="button" className="btn icon" aria-label="Editar ficha" onClick={() => setEditing(item.id)}><Pencil size={15} /></button>
+                    <button type="button" className="btn icon" aria-label="Editar ficha" onClick={() => setEditing(item.id)}><PencilSimpleIcon size={15} /></button>
                     <button type="button" className="btn icon" aria-label={item.suspended ? 'Reativar' : 'Suspender'} onClick={() => save.mutate({ id: item.id, suspended: !item.suspended })}>
-                      {item.suspended ? <Play size={15} /> : <Pause size={15} />}
+                      {item.suspended ? <PlayIcon size={15} /> : <PauseIcon size={15} />}
                     </button>
-                    <ConfirmButton className="btn icon" title="Excluir ficha" label={<Trash2 size={15} />} question="Excluir esta ficha e o histórico dela?" confirm="Excluir" onConfirm={() => remove.mutate(item.id)} />
+                    <ConfirmButton className="btn icon" title="Excluir ficha" label={<TrashIcon size={15} />} question="Excluir esta ficha e o histórico dela?" confirm="Excluir" onConfirm={() => remove.mutate(item.id)} />
                   </div>
                 </div>
               ))}

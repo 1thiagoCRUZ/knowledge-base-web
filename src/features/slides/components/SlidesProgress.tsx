@@ -1,4 +1,4 @@
-import { Check, LoaderCircle } from 'lucide-react'
+import { CheckIcon, CircleNotchIcon } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import type { SlidesJob } from '../api'
@@ -36,7 +36,7 @@ export function SlidesProgress({ job }: { job: SlidesJob | undefined }) {
       <ol className={s.steps} aria-live="polite">
         {steps.map((label, i) => (
           <li key={i} data-state={i < current ? 'done' : i === current ? 'current' : 'todo'}>
-            <span className={s.mark}>{i < current ? <Check size={14} /> : i === current ? <LoaderCircle size={14} className={s.spin} /> : null}</span>
+            <span className={s.mark}>{i < current ? <CheckIcon size={14} /> : i === current ? <CircleNotchIcon size={14} className={s.spin} /> : null}</span>
             {label}
           </li>
         ))}

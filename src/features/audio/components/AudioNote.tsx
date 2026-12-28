@@ -1,4 +1,4 @@
-import { Mic, Square, Upload } from 'lucide-react'
+import { MicrophoneIcon, StopIcon, UploadSimpleIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranscribe } from '../api'
 import { useRecorder } from '../useRecorder'
@@ -24,16 +24,16 @@ export function AudioNote({ onSave, saving }: { onSave: (text: string, done: () 
       <div className="row">
         {recorder.seconds === null ? (
           <>
-            <button type="button" className="btn" disabled={transcribe.isPending} onClick={() => void recorder.start()}><Mic size={15} /> Gravar</button>
+            <button type="button" className="btn" disabled={transcribe.isPending} onClick={() => void recorder.start()}><MicrophoneIcon size={15} /> Gravar</button>
             <label className="btn">
-              <Upload size={15} /> Enviar áudio
+              <UploadSimpleIcon size={15} /> Enviar áudio
               <input type="file" accept="audio/*" className="sr-only" disabled={transcribe.isPending}
                 onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) send(file) }} />
             </label>
           </>
         ) : (
           <>
-            <button type="button" className="btn primary" onClick={() => recorder.stop()}><Square size={14} /> Parar e transcrever</button>
+            <button type="button" className="btn primary" onClick={() => recorder.stop()}><StopIcon size={14} /> Parar e transcrever</button>
             <button type="button" className="btn" onClick={() => recorder.stop(false)}>Cancelar</button>
             <span className={s.recording}>Gravando {clock(recorder.seconds)}</span>
           </>

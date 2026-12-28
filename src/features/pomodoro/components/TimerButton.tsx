@@ -1,4 +1,4 @@
-import { Timer } from 'lucide-react'
+import { TimerIcon } from '@phosphor-icons/react'
 import { clock } from '../phases'
 import { useTimer } from '../timer'
 import { TimerFace } from './TimerFace'
@@ -9,7 +9,7 @@ export function TimerButton() {
   return (
     <>
       <button type="button" className={s.fab} popoverTarget="pomodoro" aria-label="Abrir Pomodoro">
-        <Timer size={20} />{t.running && <span className="num">{clock(t.left)}</span>}
+        <TimerIcon size={20} />{t.running && <span className="num">{clock(t.left)}</span>}
       </button>
       <div id="pomodoro" popover="auto" className={s.pop}><TimerFace /></div>
     </>

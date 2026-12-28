@@ -1,4 +1,4 @@
-import { CircleCheck, CircleX } from 'lucide-react'
+import { CheckCircleIcon, XCircleIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { Empty, Loaded } from '../../../components/ui/State'
@@ -32,7 +32,7 @@ export function Deliveries() {
                 return (
                   <li key={d.id} className="stack">
                     <div className="row">
-                      {good ? <CircleCheck size={18} color="var(--ok)" aria-hidden /> : <CircleX size={18} color="var(--danger)" aria-hidden />}
+                      {good ? <CheckCircleIcon size={18} color="var(--ok)" aria-hidden /> : <XCircleIcon size={18} color="var(--danger)" aria-hidden />}
                       <div className="grow">
                         <strong>{d.title ?? d.error ?? 'Sem título'}</strong>
                         <p className="small muted">{OUTCOME[d.outcome]} · HTTP {d.httpStatus} · {d.externalId}{d.replayOf && ` · reprocesso de #${d.replayOf}`}</p>

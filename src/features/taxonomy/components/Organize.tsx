@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from 'lucide-react'
+import { PencilSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { ConfirmButton } from '../../../components/ui/Confirm'
 import { Page } from '../../../components/ui/Page'
@@ -37,8 +37,8 @@ function EditableList({ title, placeholder, items, hue, save, remove }: ListProp
           <li key={item.id} className="row">
             {hue && <span className="dot" data-hue={hueOf(item.id)} />}
             <span className="grow">{item.name} <span className="muted small">{item.slug}</span></span>
-            <button type="button" className="btn icon" aria-label={`Renomear ${item.name}`} onClick={() => { setEditing(item.id); setName(item.name) }}><Pencil size={15} /></button>
-            <ConfirmButton className="btn icon" title={`Excluir ${item.name}`} label={<Trash2 size={15} />} question={`Excluir "${item.name}"? As notas continuam, só perdem essa marcação.`} confirm="Excluir" onConfirm={() => remove(item.id)} />
+            <button type="button" className="btn icon" aria-label={`Renomear ${item.name}`} onClick={() => { setEditing(item.id); setName(item.name) }}><PencilSimpleIcon size={15} /></button>
+            <ConfirmButton className="btn icon" title={`Excluir ${item.name}`} label={<TrashIcon size={15} />} question={`Excluir "${item.name}"? As notas continuam, só perdem essa marcação.`} confirm="Excluir" onConfirm={() => remove(item.id)} />
           </li>
         ))}
       </ul>

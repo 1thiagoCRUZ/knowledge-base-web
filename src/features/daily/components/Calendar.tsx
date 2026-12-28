@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { Page } from '../../../components/ui/Page'
@@ -25,9 +25,9 @@ export function Calendar() {
       <div className="split">
       <div className="panel stack">
         <div className="spread">
-          <button type="button" className="btn icon" aria-label="Mês anterior" onClick={() => setParams({ mes: shiftMonth(month, -1), dia: selected })}><ChevronLeft size={18} /></button>
+          <button type="button" className="btn icon" aria-label="Mês anterior" onClick={() => setParams({ mes: shiftMonth(month, -1), dia: selected })}><CaretLeftIcon size={18} /></button>
           <h2>{label}</h2>
-          <button type="button" className="btn icon" aria-label="Próximo mês" onClick={() => setParams({ mes: shiftMonth(month, 1), dia: selected })}><ChevronRight size={18} /></button>
+          <button type="button" className="btn icon" aria-label="Próximo mês" onClick={() => setParams({ mes: shiftMonth(month, 1), dia: selected })}><CaretRightIcon size={18} /></button>
         </div>
         <div className={s.grid}>
           {['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'].map((d) => <span key={d} className="small muted">{d}</span>)}

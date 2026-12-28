@@ -12,9 +12,11 @@ de enfeite. A referência do Lovable é só inspiração.
   Ações ficam fora do papel. Dentro dele tudo na vertical é múltiplo de 2rem.
 - Tema claro por padrão; escuro disponível.
 
-**Movimento:** virar a folha ao mudar de página (View Transitions, 620 ms), ficha que vira em 3D, ficha que
+**Movimento:** ao mudar de página a folha de cima é puxada para a lombada (View Transitions, 340 ms), ficha que vira em 3D, ficha que
 levanta no hover. Trocar de aba ou digitar na busca não vira a folha. `prefers-reduced-motion` desliga tudo.
 
 **Fonte:** Source Sans 3; código em Comic Mono (cara de escrito à mão), sem caixa. Inter está vetada.
 
 Tokens em `src/styles/base.css`.
+
+**Ícones:** Phosphor. Menu em `duotone`, seção aberta e estados ligados (favorita, fixada) em `fill`, o resto em `regular`.

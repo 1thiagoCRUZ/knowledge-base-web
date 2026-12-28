@@ -1,4 +1,4 @@
-import { Archive, Check, Pencil, Pin, Presentation, Sparkles, Star, Timer, Trash2 } from 'lucide-react'
+import { ArchiveIcon, CheckIcon, PencilSimpleIcon, PushPinIcon, PresentationChartIcon, SparkleIcon, StarIcon, TimerIcon, TrashIcon } from '@phosphor-icons/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router'
@@ -48,19 +48,19 @@ export function NoteArticle({ note, onEdit }: { note: Note; onEdit: () => void }
           {' · '}atualizada em {shortDate(note.updatedAt)}
         </p>
         <div className="row">
-          {note.status === 'inbox' && <button type="button" className="btn primary" onClick={() => actions.approve(note)}><Check size={16} /> Aprovar</button>}
+          {note.status === 'inbox' && <button type="button" className="btn primary" onClick={() => actions.approve(note)}><CheckIcon size={16} /> Aprovar</button>}
           {!deck && note.content.trim() && (
             <button type="button" className="btn" disabled={generating} title="O texto desta nota é enviado ao Gemini" onClick={() => start.mutate(note.id)}>
-              <Sparkles size={15} /> {generating ? 'Gerando slides…' : 'Gerar slides'}
+              <SparkleIcon size={15} /> {generating ? 'Gerando slides…' : 'Gerar slides'}
             </button>
           )}
-          {deck && <Link className="btn" to={`/apresentar/${note.id}`}><Presentation size={15} /> Apresentar</Link>}
-          <button type="button" className="btn" onClick={onEdit}><Pencil size={15} /> Editar</button>
-          <button type="button" className="btn icon" aria-label="Focar nesta nota" title="Focar nesta nota" onClick={() => timer.start({ articleId: note.id, label: note.title })}><Timer size={18} /></button>
-          <button type="button" className="btn icon" aria-label="Favorita" title="Favorita" aria-pressed={note.isFavorite} onClick={() => actions.favorite(note)}><Star size={18} /></button>
-          <button type="button" className="btn icon" aria-label="Fixada" title="Fixar" aria-pressed={note.isPinned} onClick={() => actions.pin(note)}><Pin size={18} /></button>
-          <button type="button" className="btn icon" aria-label={note.status === 'archived' ? 'Desarquivar' : 'Arquivar'} title={note.status === 'archived' ? 'Desarquivar' : 'Arquivar'} aria-pressed={note.status === 'archived'} onClick={() => actions.archive(note)}><Archive size={18} /></button>
-          <button type="button" className="btn icon" aria-label="Mover para a lixeira" title="Mover para a lixeira" onClick={() => actions.remove(note, () => navigate('/'))}><Trash2 size={18} /></button>
+          {deck && <Link className="btn" to={`/apresentar/${note.id}`}><PresentationChartIcon size={15} /> Apresentar</Link>}
+          <button type="button" className="btn" onClick={onEdit}><PencilSimpleIcon size={15} /> Editar</button>
+          <button type="button" className="btn icon" aria-label="Focar nesta nota" title="Focar nesta nota" onClick={() => timer.start({ articleId: note.id, label: note.title })}><TimerIcon size={18} /></button>
+          <button type="button" className="btn icon" aria-label="Favorita" title="Favorita" aria-pressed={note.isFavorite} onClick={() => actions.favorite(note)}><StarIcon size={18} weight={note.isFavorite ? 'fill' : 'regular'} /></button>
+          <button type="button" className="btn icon" aria-label="Fixada" title="Fixar" aria-pressed={note.isPinned} onClick={() => actions.pin(note)}><PushPinIcon size={18} weight={note.isPinned ? 'fill' : 'regular'} /></button>
+          <button type="button" className="btn icon" aria-label={note.status === 'archived' ? 'Desarquivar' : 'Arquivar'} title={note.status === 'archived' ? 'Desarquivar' : 'Arquivar'} aria-pressed={note.status === 'archived'} onClick={() => actions.archive(note)}><ArchiveIcon size={18} weight={note.status === 'archived' ? 'fill' : 'regular'} /></button>
+          <button type="button" className="btn icon" aria-label="Mover para a lixeira" title="Mover para a lixeira" onClick={() => actions.remove(note, () => navigate('/'))}><TrashIcon size={18} /></button>
         </div>
       </div>
       {!deck && <SlidesProgress job={job} />}

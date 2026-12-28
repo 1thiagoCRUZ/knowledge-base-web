@@ -1,4 +1,4 @@
-import { Menu } from 'lucide-react'
+import { ListIcon } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { Link, Outlet, ScrollRestoration, useNavigate } from 'react-router'
 import { useLessonAlerts } from '../../features/integrations/useLessonAlerts'
@@ -16,7 +16,7 @@ export function Layout() {
     <div className={s.notebook}>
       <a className={s.skip} href="#main">Ir para o conteúdo</a>
       <header className={s.mobileBar}>
-        <button type="button" className="btn icon" aria-label="Abrir menu" aria-expanded={menu} onClick={() => setMenu(!menu)}><Menu size={20} /></button>
+        <button type="button" className="btn icon" aria-label="Abrir menu" aria-expanded={menu} onClick={() => setMenu(!menu)}><ListIcon size={20} /></button>
         <Link to="/" className={s.brand}>Caderno</Link>
       </header>
       <div className={s.spine} data-open={menu} onClick={(e) => { if ((e.target as Element).closest('a')) setMenu(false) }}>
