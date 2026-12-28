@@ -36,6 +36,7 @@
 .slide[data-model='checkpoint'] h1 { color: #fbfbf8; }
 .slide[data-model='checkpoint'] .intro { color: #dfe3fa; }
 .slide[data-model='checkpoint'] .kicker { color: #f5a623; }
+.slide[data-model='checkpoint'] .card:not([data-featured='true']) { color: #1b2240; }
 
 .cards { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 32px; }
 .card { background: #eef2fb; border-radius: 18px; padding: 36px 38px; display: flex; flex-direction: column; gap: 14px; }
